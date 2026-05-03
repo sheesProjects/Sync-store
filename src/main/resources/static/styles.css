@@ -1,0 +1,290 @@
+:root {
+	--bg: #f6f7f9;
+	--panel: #ffffff;
+	--ink: #1f2933;
+	--muted: #637083;
+	--line: #d9e0e8;
+	--accent: #166b5a;
+	--accent-strong: #0f4d42;
+	--warn: #a33b20;
+	--ok-bg: #e8f5ef;
+	--err-bg: #fff0ec;
+	--shadow: 0 8px 24px rgba(24, 39, 56, 0.08);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 1.45;
+}
+
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 24px clamp(18px, 4vw, 48px);
+	background: #243447;
+	color: #fff;
+	border-bottom: 4px solid #f0b429;
+}
+
+.eyebrow {
+	margin: 0 0 4px;
+	color: #bfd3df;
+	font-size: 13px;
+	text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin-top: 0;
+}
+
+h1 {
+	margin-bottom: 0;
+	font-size: clamp(28px, 4vw, 44px);
+}
+
+h2 {
+	font-size: 21px;
+}
+
+h3 {
+	font-size: 16px;
+	margin-bottom: 10px;
+}
+
+.status-pill,
+.badge {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.status-pill {
+	background: #e2f2ee;
+	color: #0f4d42;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+	gap: 18px;
+	padding: 22px clamp(18px, 4vw, 48px) 48px;
+}
+
+.panel {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	box-shadow: var(--shadow);
+	padding: 18px;
+}
+
+.panel-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.panel-heading p,
+.hint {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.inventory-panel {
+	grid-row: span 2;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	overflow: hidden;
+}
+
+th,
+td {
+	border-bottom: 1px solid var(--line);
+	padding: 12px 10px;
+	text-align: left;
+}
+
+th {
+	background: #eef2f6;
+	color: #405163;
+	font-size: 13px;
+	text-transform: uppercase;
+}
+
+.number {
+	text-align: right;
+}
+
+.stock {
+	font-size: 24px;
+	font-weight: 800;
+}
+
+.empty {
+	color: var(--muted);
+	text-align: center;
+}
+
+.forms-panel {
+	display: grid;
+	gap: 14px;
+}
+
+.form-grid {
+	display: grid;
+	gap: 10px;
+	padding-top: 12px;
+	border-top: 1px solid var(--line);
+}
+
+label {
+	display: grid;
+	gap: 5px;
+	color: var(--muted);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+input {
+	width: 100%;
+	min-height: 38px;
+	border: 1px solid #c8d2dd;
+	border-radius: 6px;
+	padding: 8px 10px;
+	color: var(--ink);
+	font: inherit;
+}
+
+button {
+	min-height: 38px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--accent);
+	color: #fff;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+button:hover {
+	background: var(--accent-strong);
+}
+
+button.secondary {
+	background: #e8edf2;
+	color: #243447;
+}
+
+button.secondary:hover {
+	background: #d6dee7;
+}
+
+.wide {
+	width: 100%;
+	margin-top: 12px;
+}
+
+.peer-list {
+	display: grid;
+	gap: 10px;
+}
+
+.peer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
+
+.peer span {
+	display: block;
+	color: var(--muted);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.peer-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.badge.healthy {
+	background: var(--ok-bg);
+	color: var(--accent-strong);
+}
+
+.badge.blocked {
+	background: var(--err-bg);
+	color: var(--warn);
+}
+
+.notice {
+	border-radius: 6px;
+	margin: 12px 0;
+	padding: 10px 12px;
+	font-weight: 700;
+}
+
+.notice.success {
+	background: var(--ok-bg);
+	color: var(--accent-strong);
+}
+
+.notice.error {
+	background: var(--err-bg);
+	color: var(--warn);
+}
+
+.demo-panel {
+	grid-column: 1 / -1;
+}
+
+.demo-panel ol {
+	margin-bottom: 0;
+	padding-left: 20px;
+}
+
+@media (max-width: 900px) {
+	.topbar,
+	.panel-heading,
+	.peer {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.layout {
+		grid-template-columns: 1fr;
+	}
+
+	.inventory-panel {
+		grid-row: auto;
+	}
+
+	.peer-actions {
+		justify-content: space-between;
+	}
+}

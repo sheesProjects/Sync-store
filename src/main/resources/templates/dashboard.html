@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sync-Store</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow">Distributed Inventory Demo</p>
+			<h1>Sync-Store Branch <span th:text="${status.branchId()}">A</span></h1>
+		</div>
+		<div class="status-pill" th:text="${status.syncEnabled()} ? 'Scheduled sync on' : 'Scheduled sync off'">Scheduled sync on</div>
+	</header>
+
+	<main class="layout">
+		<section class="panel inventory-panel">
+			<div class="panel-heading">
+				<h2>Inventory</h2>
+				<p th:text="'Operations stored locally: ' + ${status.operationCount()}">Operations stored locally: 0</p>
+			</div>
+
+			<div th:if="${message}" class="notice success" th:text="${message}">Saved</div>
+			<div th:if="${error}" class="notice error" th:text="${error}">Error</div>
+
+			<table>
+				<thead>
+					<tr>
+						<th>Product ID</th>
+						<th>Name</th>
+						<th class="number">Local Stock</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="product : ${products}">
+						<td th:text="${product.id()}">P101</td>
+						<td th:text="${product.name()}">Laptop</td>
+						<td class="number stock" th:text="${product.stock()}">10</td>
+					</tr>
+					<tr th:if="${#lists.isEmpty(products)}">
+						<td colspan="3" class="empty">No products yet. Add one from any branch.</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="panel forms-panel">
+			<h2>Local Actions</h2>
+			<form method="post" action="/ui/products" class="form-grid">
+				<h3>Add Product</h3>
+				<label>Product ID <input name="id" placeholder="P101" required></label>
+				<label>Name <input name="name" placeholder="Laptop" required></label>
+				<label>Initial Stock <input name="initialStock" type="number" min="0" value="10" required></label>
+				<button type="submit">Add Product</button>
+			</form>
+
+			<form method="post" action="/ui/orders" class="form-grid">
+				<h3>Record Sale</h3>
+				<label>Product ID <input name="productId" placeholder="P101" required></label>
+				<label>Quantity <input name="quantity" type="number" min="1" value="1" required></label>
+				<button type="submit">Sell</button>
+			</form>
+
+			<form method="post" action="/ui/restock" class="form-grid">
+				<h3>Restock</h3>
+				<label>Product ID <input name="productId" placeholder="P101" required></label>
+				<label>Quantity <input name="quantity" type="number" min="1" value="5" required></label>
+				<button type="submit">Restock</button>
+			</form>
+		</section>
+
+		<section class="panel peers-panel">
+			<h2>Network Partition</h2>
+			<p class="hint">Block a peer to simulate a network partition. This branch will reject sync traffic from that peer and skip outgoing sync to it.</p>
+			<div class="peer-list">
+				<div class="peer" th:each="peer : ${status.peers()}">
+					<div>
+						<strong th:text="'Branch ' + ${peer.id()}">Branch B</strong>
+						<span th:text="${peer.url()}">http://localhost:8082</span>
+					</div>
+					<div class="peer-actions">
+						<span class="badge blocked" th:if="${peer.blocked()}">Partitioned</span>
+						<span class="badge healthy" th:unless="${peer.blocked()}">Connected</span>
+						<form th:if="${!peer.blocked()}" method="post" th:action="@{'/ui/partition/' + ${peer.id()}}">
+							<button type="submit" class="secondary">Partition</button>
+						</form>
+						<form th:if="${peer.blocked()}" method="post" th:action="@{'/ui/heal/' + ${peer.id()}}">
+							<button type="submit" class="secondary">Heal</button>
+						</form>
+					</div>
+				</div>
+			</div>
+			<form method="post" action="/ui/heal-all">
+				<button type="submit" class="wide secondary">Heal All</button>
+			</form>
+		</section>
+
+		<section class="panel demo-panel">
+			<h2>CAP Demo Script</h2>
+			<ol>
+				<li>Start branches A, B, and C.</li>
+				<li>Add product Laptop with stock 10.</li>
+				<li>Wait for sync until all branches show 10.</li>
+				<li>On Branch A, partition from B and C.</li>
+				<li>Sell 3 laptops on Branch A.</li>
+				<li>Branch A shows 7 while B/C temporarily show 10.</li>
+				<li>Heal all partitions and wait for convergence.</li>
+			</ol>
+		</section>
+	</main>
+</body>
+</html>
